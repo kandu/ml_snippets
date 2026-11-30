@@ -136,6 +136,48 @@ module Dlist = struct
       4
       6
       8"]
+
+  let%expect_test "insert_elt_left"=
+    let dlist0= Dlist.copy dlist0 in
+    let ( let* )= Option.bind in
+    let _none=
+      let* elt0= Dlist.head dlist0 in
+      let* elt1= Elt.right elt0 in
+      let* elt2= Elt.right elt1 in
+      Dlist.insert_elt_left dlist0 elt0 8;
+      Dlist.insert_elt_left dlist0 elt2 9;
+      None
+    in
+    Dlist.iter ~f:(printf "%d\n") dlist0;
+    [%expect "
+      8
+      0
+      1
+      9
+      2
+      3
+      4"]
+
+  let%expect_test "insert_elt_right"=
+    let dlist0= Dlist.copy dlist0 in
+    let ( let* )= Option.bind in
+    let _none=
+      let* elt0= Dlist.tail dlist0 in
+      let* elt1= Elt.left elt0 in
+      let* elt2= Elt.left elt1 in
+      Dlist.insert_elt_right dlist0 elt0 8;
+      Dlist.insert_elt_right dlist0 elt2 9;
+      None
+    in
+    Dlist.iter_rev ~f:(printf "%d\n") dlist0;
+    [%expect "
+      8
+      4
+      3
+      9
+      2
+      1
+      0"]
 end
 
 module Circle = struct

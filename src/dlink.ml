@@ -260,7 +260,7 @@ module Dlist = struct
     Elt.insert_right elt value;
     Option.iter
       (fun tail-> if tail == elt then t.tail <- tail.right)
-      t.head
+      t.tail
 
   let insert_first t value=
     if length t = 0 then
@@ -374,6 +374,8 @@ module Dlist = struct
     match t.head with
     | Some head-> Elt.fold_right ~f ~init head
     | None-> init
+
+  let copy t= map ~f:Fun.id t
 end
 
 module Circle = struct
