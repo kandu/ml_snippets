@@ -259,7 +259,7 @@ let newline_crlf state=
   if pos.cnum + 2 <= state.maxlen then
     let found= String.sub state.data pos.cnum 2 in
     if found = "\r\n" then
-      let cnum= pos.cnum + 1
+      let cnum= pos.cnum + 2
       and line= pos.line + 1 in
       let bol= cnum in
       let pos= { cnum; line; bol } in
@@ -271,7 +271,24 @@ let newline_crlf state=
   else
     (Error (state.pos, "out of bounds"))
 
-let newline= newline_crlf
+let newline_lfcr state=
+  let pos= state.pos in
+  if pos.cnum + 2 <= state.maxlen then
+    let found= String.sub state.data pos.cnum 2 in
+    if found = "\n\r" then
+      let cnum= pos.cnum + 2
+      and line= pos.line + 1 in
+      let bol= cnum in
+      let pos= { cnum; line; bol } in
+      (Ok (found, { state with pos }))
+    else
+      Error (
+        state.pos,
+        sprintf "newline-lfcr expected but \"%s\" found" found)
+  else
+    (Error (state.pos, "out of bounds"))
+
+let newline= newline_crlf <|> newline_lfcr
   <|> newline_lf <|> newline_cr
 
 (* start parsing *)
